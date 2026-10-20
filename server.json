@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gleanery-works/job-and-supplier-data",
+  "title": "Job Market & EU Supplier Data",
+  "description": "Live company job postings from 11 ATS, Wellfound startup jobs and European B2B suppliers.",
+  "repository": {
+    "url": "https://github.com/gleanery-works/job-and-supplier-data-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/gleanery-works/job-and-supplier-data-mcp",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=gleanery_actors/career-site-jobs-scraper,gleanery_actors/wellfound-jobs-scraper,gleanery_actors/europages-scraper",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional if your client supports OAuth. Otherwise 'Bearer <Apify API token>' (free account, or a prepaid token from agi.apify.com).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
