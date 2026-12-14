@@ -1,18 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.gleanery-works/job-and-supplier-data",
-  "title": "Job Market & EU Supplier Data",
-  "description": "Jobs from 15,000+ company career sites, Germany's Arbeitsagentur, Wellfound startups; EU suppliers.",
+  "title": "Job Market, EU Supplier & Tender Data",
+  "description": "Jobs from 15,000+ career sites, Arbeitsagentur, Wellfound; EU suppliers; EU & UK public tenders.",
   "repository": {
     "url": "https://github.com/gleanery-works/job-and-supplier-data-mcp",
     "source": "github"
   },
   "websiteUrl": "https://github.com/gleanery-works/job-and-supplier-data-mcp",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp.apify.com?tools=gleanery_actors/ats-job-search,gleanery_actors/career-site-jobs-scraper,gleanery_actors/hiring-signals,gleanery_actors/arbeitsagentur-jobs-scraper,gleanery_actors/wellfound-jobs-scraper,gleanery_actors/europages-scraper",
+      "url": "https://mcp.apify.com?tools=gleanery_actors/ats-job-search,gleanery_actors/career-site-jobs-scraper,gleanery_actors/hiring-signals,gleanery_actors/arbeitsagentur-jobs-scraper,gleanery_actors/wellfound-jobs-scraper,gleanery_actors/europages-scraper,gleanery_actors/ted-tenders-scraper",
       "headers": [
         {
           "name": "Authorization",

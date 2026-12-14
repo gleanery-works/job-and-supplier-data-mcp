@@ -1,6 +1,7 @@
-# Job market & European supplier data for AI agents (MCP)
+| [`gleanery_actors/ted-tenders-scraper`](https://apify.com/gleanery_actors/ted-tenders-scraper) | "Open IT tenders in France worth over €500k", "Who won cybersecurity contracts in the UK this quarter?" | EU public tenders and awards from TED plus UK Find a Tender: buyer, CPV category, value, deadline, winners (organisations only) | $0.002 / notice |
+# Job market, European supplier & public tender data for AI agents (MCP)
 
-Six data tools that let Claude, ChatGPT, Cursor or any MCP-compatible agent pull **live job postings** and **European B2B supplier data**, returned as clean JSON. They are served through [Apify's hosted MCP server](https://docs.apify.com/integrations/mcp), and you pay per result.
+Seven data tools that let Claude, ChatGPT, Cursor or any MCP-compatible agent pull **live job postings**, **European B2B supplier data** and **EU & UK public tenders**, returned as clean JSON. They are served through [Apify's hosted MCP server](https://docs.apify.com/integrations/mcp), and you pay per result.
 
 | Tool | Use it when the user asks... | Returns | Price |
 |---|---|---|---|
@@ -16,7 +17,7 @@ Six data tools that let Claude, ChatGPT, Cursor or any MCP-compatible agent pull
 **Server URL (streamable HTTP):**
 
 ```
-https://mcp.apify.com?tools=gleanery_actors/ats-job-search,gleanery_actors/career-site-jobs-scraper,gleanery_actors/hiring-signals,gleanery_actors/arbeitsagentur-jobs-scraper,gleanery_actors/wellfound-jobs-scraper,gleanery_actors/europages-scraper
+https://mcp.apify.com?tools=gleanery_actors/ats-job-search,gleanery_actors/career-site-jobs-scraper,gleanery_actors/hiring-signals,gleanery_actors/arbeitsagentur-jobs-scraper,gleanery_actors/wellfound-jobs-scraper,gleanery_actors/europages-scraper,gleanery_actors/ted-tenders-scraper
 ```
 
 Authentication: OAuth (your client opens an Apify login once), or the header `Authorization: Bearer <APIFY_TOKEN>`. A free Apify account includes $5 of monthly credit, which covers about 2,500 jobs or 1,600 companies. **Agents without an account** can buy a prepaid, spend-capped token over x402 or MPP at [agi.apify.com](https://agi.apify.com) and use it as the Bearer token.
@@ -24,7 +25,7 @@ Authentication: OAuth (your client opens an Apify login once), or the header `Au
 ### Claude Code
 
 ```bash
-claude mcp add --transport http gleanery-data "https://mcp.apify.com?tools=gleanery_actors/ats-job-search,gleanery_actors/career-site-jobs-scraper,gleanery_actors/hiring-signals,gleanery_actors/arbeitsagentur-jobs-scraper,gleanery_actors/wellfound-jobs-scraper,gleanery_actors/europages-scraper"
+claude mcp add --transport http gleanery-data "https://mcp.apify.com?tools=gleanery_actors/ats-job-search,gleanery_actors/career-site-jobs-scraper,gleanery_actors/hiring-signals,gleanery_actors/arbeitsagentur-jobs-scraper,gleanery_actors/wellfound-jobs-scraper,gleanery_actors/europages-scraper,gleanery_actors/ted-tenders-scraper"
 ```
 
 ### Claude Desktop / claude.ai
@@ -37,7 +38,7 @@ Settings → Connectors → **Add custom connector** → paste the server URL ab
 {
   "mcpServers": {
     "gleanery-data": {
-      "url": "https://mcp.apify.com?tools=gleanery_actors/ats-job-search,gleanery_actors/career-site-jobs-scraper,gleanery_actors/hiring-signals,gleanery_actors/arbeitsagentur-jobs-scraper,gleanery_actors/wellfound-jobs-scraper,gleanery_actors/europages-scraper"
+      "url": "https://mcp.apify.com?tools=gleanery_actors/ats-job-search,gleanery_actors/career-site-jobs-scraper,gleanery_actors/hiring-signals,gleanery_actors/arbeitsagentur-jobs-scraper,gleanery_actors/wellfound-jobs-scraper,gleanery_actors/europages-scraper,gleanery_actors/ted-tenders-scraper"
     }
   }
 }
@@ -51,7 +52,7 @@ Settings → Connectors → **Add custom connector** → paste the server URL ab
     "gleanery-data": {
       "command": "npx",
       "args": ["-y", "@apify/actors-mcp-server@latest", "--tools",
-               "gleanery_actors/ats-job-search,gleanery_actors/career-site-jobs-scraper,gleanery_actors/hiring-signals,gleanery_actors/arbeitsagentur-jobs-scraper,gleanery_actors/wellfound-jobs-scraper,gleanery_actors/europages-scraper"],
+               "gleanery_actors/ats-job-search,gleanery_actors/career-site-jobs-scraper,gleanery_actors/hiring-signals,gleanery_actors/arbeitsagentur-jobs-scraper,gleanery_actors/wellfound-jobs-scraper,gleanery_actors/europages-scraper,gleanery_actors/ted-tenders-scraper"],
       "env": { "APIFY_TOKEN": "<your token>" }
     }
   }
@@ -127,6 +128,7 @@ Single-ATS variants with the same output schema: `gleanery_actors/greenhouse-job
 ```
 
 - Output per job: `title`, `url`, `companyName`, `companyWebsite`, `companyIndustry`, `companyStage`, `companySize`, `companyHasTopInvestors`, `salaryMin`, `salaryMax`, `salaryCurrency`, `salaryPeriod`, `equityMin`, `equityMax`, `remote`, `locations`, `yearsExperienceMin`, `postedAt`
+- `includeFunding: true` adds `companyTotalRaisedUsd`, `companyLastRoundType`, `companyLastRoundDate`, `companyMarkets`, `companyLinkedInUrl`
 
 ### europages-scraper
 
@@ -138,6 +140,18 @@ Single-ATS variants with the same output schema: `gleanery_actors/greenhouse-job
 
 - Output per company: `companyName`, `website`, `phone`, `street`, `zipcode`, `city`, `country`, `employeeCount`, `foundingYear`, `supplierTypes`, `distributionArea`, `sampleProducts`, `europagesUrl`; with `enrichDetails` also `vatId`, `industry`, `paymentMethods`, `paymentTerms`, `incoterms`, `keywords`, `certificates`
 
+### ted-tenders-scraper
+
+```json
+{"keywords": ["cloud", "cybersecurity"], "countries": ["FR", "BE", "GB"],
+ "noticeTypes": ["contract-notices"], "publishedWithinDays": 30, "onlyOpen": true,
+ "minEstimatedValue": 500000, "omitEmptyFields": true, "descriptionMaxLength": 300, "maxItems": 50}
+```
+
+- Keywords match notice titles, which TED translates into every EU language, so English finds German or Polish tenders. Also `cpvCodes` (e.g. `72000000` for IT services), `noticeTypes` (`contract-notices`, `contract-awards`, `prior-information`, `modifications`, `all`).
+- Add `GB` (or `includeUk: true`) for UK notices from Find a Tender.
+- Output per notice: `title`, `category`, `buyerName`, `buyerCountry`, `buyerCity`, `publicationDate`, `deadline`, `estimatedValue`, `estimatedValueCurrency`, `cpvCodes`, `procedureType`, `winners`, `awardedValue`, `url`
+
 ## Tips for agents
 
 - Always set `maxItems`. It caps both cost and response size.
@@ -147,7 +161,7 @@ Single-ATS variants with the same output schema: `gleanery_actors/greenhouse-job
 
 ## Data & compliance
 
-All five tools return business data published for job seekers and buyers. They return no personal profiles, no personal emails and no named contact persons.
+All seven tools return business data published for job seekers, buyers and bidders. Tender data comes from official open-data APIs (TED, reusable under Decision 2011/833/EU; UK Find a Tender, Open Government Licence v3.0). They return no personal profiles, no personal emails and no named contact persons.
 
 ## Support
 
